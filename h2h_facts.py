@@ -1,0 +1,193 @@
+"""Verified per-gameweek fact sheet for the H2H league (id 592794).
+
+Pulls EVERYTHING relevant for one gameweek from the live FPL API in one go and
+prints a fact sheet to write the weekly WhatsApp update from. Never write an
+update stat from memory or a previous gameweek: run this and quote it.
+
+Usage:
+    python3 h2h_facts.py [gameweek]        # defaults to the latest started GW
+
+Covers: fixtures + finished flags, per-manager picks/captain/chip/transfers,
+autosub-resolved provisional scores while fixtures are unfinished, H2H matchup
+margins with a shared/unique/captain decomposition, W-L emoji runs, provisional
+standings, squad overlap matrix, bench waste and top scorers of the week.
+"""
+import json
+import sys
+import urllib.request
+from collections import Counter
+from itertools import combinations
+
+LEAGUE_ID = 592794
+BASE = "https://fantasy.premierleague.com/api"
+UA = {"User-Agent": "Mozilla/5.0"}
+# player_name first-word -> chat name overrides
+NAME_OVERRIDES = {"Claude-ai": "Claude", "Samuel": "Sam"}
+MIN_FORMATION = {"GK": 1, "DEF": 3, "MID": 2, "FWD": 1}
+ET = {1: "GK", 2: "DEF", 3: "MID", 4: "FWD"}
+
+
+def fetch(path):
+    req = urllib.request.Request(f"{BASE}/{path}", headers=UA)
+    for attempt in range(3):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=30))
+        except Exception:
+            if attempt == 2:
+                raise
+
+
+def chat_name(player_name):
+    first = player_name.split()[0]
+    return NAME_OVERRIDES.get(first, first)
+
+
+def resolve_autosubs(picks, mins):
+    """Return (xi, subbed_in) after applying FPL autosub rules to a picks list.
+
+    ``picks`` rows: dicts with element/position/multiplier/element_type.
+    ``mins`` maps element id -> minutes. Captain doubling is left to caller.
+    """
+    xi = [p for p in picks if p["multiplier"] > 0]
+    bench = sorted((p for p in picks if p["multiplier"] == 0),
+                   key=lambda p: p["position"])
+    subbed = []
+    for out in [p for p in xi if mins[p["element"]] == 0]:
+        for cand in bench:
+            if mins[cand["element"]] == 0 or cand in subbed:
+                continue
+            if (cand["et"] == "GK") != (out["et"] == "GK"):
+                continue
+            counts = Counter(p["et"] for p in xi if p is not out and mins[p["element"]] > 0)
+            counts.update(c["et"] for c in subbed)
+            counts[cand["et"]] += 1
+            if all(counts[t] >= n for t, n in MIN_FORMATION.items()):
+                subbed.append(cand)
+                break
+    return xi, subbed
+
+
+def main():
+    boot = fetch("bootstrap-static/")
+    gw = int(sys.argv[1]) if len(sys.argv) > 1 else max(
+        e["id"] for e in boot["events"] if e["is_current"] or e["is_previous"])
+    el = {e["id"]: e for e in boot["elements"]}
+    tm = {t["id"]: t["short_name"] for t in boot["teams"]}
+    ev = next(e for e in boot["events"] if e["id"] == gw)
+
+    fixtures = fetch(f"fixtures/?event={gw}")
+    live = fetch(f"event/{gw}/live/")
+    lp = {x["id"]: x["stats"]["total_points"] for x in live["elements"]}
+    lm = {x["id"]: x["stats"]["minutes"] for x in live["elements"]}
+    standings = fetch(f"leagues-h2h/{LEAGUE_ID}/standings/")
+    entries = {r["entry"]: chat_name(r["player_name"])
+               for r in standings["standings"]["results"]}
+    matches = {e: fetch(f"leagues-h2h-matches/league/{LEAGUE_ID}/?event={e}")["results"]
+               for e in range(1, gw + 1)}
+
+    unfinished = [f for f in fixtures if not f["finished"]]
+    print(f"=== GW{gw} FACT SHEET ===")
+    print(f"GW finished: {ev['finished']}  bonus/data checked: {ev['data_checked']}")
+    if unfinished:
+        print("UNFINISHED FIXTURES (scores below are provisional):")
+        for f in unfinished:
+            print(f"  {tm[f['team_h']]} {f['team_h_score']}-{f['team_a_score']} {tm[f['team_a']]}"
+                  f" started={f['started']}")
+
+    print("\n--- FIXTURES ---")
+    for f in fixtures:
+        print(f"  {tm[f['team_h']]} {f['team_h_score']}-{f['team_a_score']} {tm[f['team_a']]}")
+
+    data = {}
+    for eid, name in entries.items():
+        p = fetch(f"entry/{eid}/event/{gw}/picks/")
+        picks = [{"element": x["element"], "position": x["position"],
+                  "multiplier": x["multiplier"], "is_captain": x["is_captain"],
+                  "is_vice_captain": x["is_vice_captain"],
+                  "et": ET[el[x["element"]]["element_type"]]} for x in p["picks"]]
+        xi, subbed = resolve_autosubs(picks, lm)
+        cap = next(x for x in picks if x["is_captain"])
+        vice = next(x for x in picks if x["is_vice_captain"])
+        cap_used = cap if lm[cap["element"]] > 0 or unfinished else vice
+        total = sum(lp[x["element"]] * x["multiplier"] for x in xi)
+        if subbed:
+            total -= sum(lp[x["element"]] * x["multiplier"] for x in xi if lm[x["element"]] == 0)
+            total += sum(lp[x["element"]] for x in subbed)
+        if cap_used is not cap:  # vice takes the armband
+            total += lp[vice["element"]]
+        h = p["entry_history"]
+        data[name] = {
+            "eid": eid, "picks": picks, "xi": xi, "subbed": subbed,
+            "official": h["points"], "provisional": total,
+            "bench_pts": sum(lp[x["element"]] for x in picks if x["multiplier"] == 0),
+            "chip": p.get("active_chip"),
+            "transfers": h["event_transfers"], "hit": h["event_transfers_cost"],
+            "cap": cap, "vice": vice, "cap_used": cap_used,
+        }
+
+    def pname(i):
+        return f"{el[i]['web_name']} ({tm[el[i]['team']]})"
+
+    print("\n--- MANAGERS ---")
+    for name, v in data.items():
+        subs = "".join(f"  AUTOSUB IN: {pname(s['element'])} {lp[s['element']]}pts"
+                       for s in v["subbed"])
+        ghosts = [pname(x["element"]) for x in v["xi"] if lm[x["element"]] == 0]
+        print(f"{name:7} official:{v['official']:3} provisional:{v['provisional']:3} "
+              f"chip:{v['chip'] or '-':10} tx:{v['transfers']}(-{v['hit']}) "
+              f"C:{pname(v['cap']['element'])} x{v['cap']['multiplier']}"
+              f"{' -> VICE plays' if v['cap_used'] is not v['cap'] else ''} "
+              f"bench:{v['bench_pts']}{subs}"
+              + (f"  0-MIN STARTERS: {ghosts}" if ghosts else ""))
+
+    print("\n--- H2H MATCHUPS (this GW, provisional scores + decomposition) ---")
+    for r in matches[gw]:
+        a, b = entries[r["entry_1_entry"]], entries[r["entry_2_entry"]]
+        va, vb = data[a], data[b]
+        sa = {x["element"] for x in va["xi"]} | {x["element"] for x in va["subbed"]}
+        sb = {x["element"] for x in vb["xi"]} | {x["element"] for x in vb["subbed"]}
+        ua = sum(lp[i] for i in sa - sb)
+        ub = sum(lp[i] for i in sb - sa)
+        ca = lp[va["cap_used"]["element"]] * (va["cap"]["multiplier"] - 1)
+        cb = lp[vb["cap_used"]["element"]] * (vb["cap"]["multiplier"] - 1)
+        print(f"  {a} {va['provisional']} v {vb['provisional']} {b}  "
+              f"(unique starters {ua} v {ub}; extra captain pts {ca} v {cb}; "
+              f"shared players cancel)")
+
+    print("\n--- SEASON W/L RUNS + PROVISIONAL TABLE ---")
+    runs, totals, pf = {n: "" for n in entries.values()}, Counter(), Counter()
+    for e in range(1, gw + 1):
+        for r in matches[e]:
+            for side, opp in (("entry_1", "entry_2"), ("entry_2", "entry_1")):
+                n = entries[r[f"{side}_entry"]]
+                mine = data[n]["provisional"] if e == gw else r[f"{side}_points"]
+                other_n = entries[r[f"{opp}_entry"]]
+                theirs = data[other_n]["provisional"] if e == gw else r[f"{opp}_points"]
+                runs[n] += "😎" if mine > theirs else ("😐" if mine == theirs else "😡")
+                totals[n] += 3 if mine > theirs else (1 if mine == theirs else 0)
+                pf[n] += mine
+    for n in sorted(entries.values(), key=lambda n: (-totals[n], -pf[n])):
+        print(f"  {runs[n]} {totals[n]} {n}  (pf {pf[n]})")
+
+    print("\n--- SQUAD OVERLAP (XI shared / full-15 shared) ---")
+    for a, b in combinations(entries.values(), 2):
+        xa = {x["element"] for x in data[a]["xi"]}
+        xb = {x["element"] for x in data[b]["xi"]}
+        fa = {x["element"] for x in data[a]["picks"]}
+        fb = {x["element"] for x in data[b]["picks"]}
+        print(f"  {a}-{b}: {len(xa & xb)}/{len(fa & fb)}", end="")
+    print()
+
+    print("\n--- TOP GW SCORERS (owned by someone in the league) ---")
+    owned = {x["element"] for v in data.values() for x in v["picks"]}
+    for i, pts in sorted(lp.items(), key=lambda kv: -kv[1])[:15]:
+        mark = " *owned*" if i in owned else ""
+        print(f"  {pname(i)} {pts}{mark}")
+
+    if unfinished:
+        print("\nNOTE: provisional scores computed from live player data; re-run "
+              "after the last fixture finishes and before posting the update.")
+
+
+if __name__ == "__main__":
+    main()
