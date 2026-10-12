@@ -124,7 +124,11 @@ update text, chart HTML and rendered PNG under h2h/gw<N>/ and commit them.
 Never leave the only copy of an update or chart in /tmp.
 
 EVERY WEEK the update must include one piece of original analysis or a plot that
-nobody could get from the FPL site itself. Not a restatement of the scores. Look
+nobody could get from the FPL site itself. Not a restatement of the scores. The
+chart must MAKE AN ARGUMENT or expose something hidden (who is lucky, who is
+wasteful, who traded badly); a trajectory or recap of the existing table does
+not qualify. David rejected a cumulative points race chart as boring (GW6);
+the replacement, an all-play-all luck-adjusted table, is the standard to hit. Look
 for the thing that is actually interesting that week: squad overlap between
 managers, points left on benches, captaincy luck, effective ownership, who is
 beating their expected score, streaks and records. Build plots as a self-contained
