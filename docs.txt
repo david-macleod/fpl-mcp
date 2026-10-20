@@ -942,3 +942,8 @@ HOW TO USE IT
 
 VERSION HISTORY (fpl_optimise.py)
 v1.1 - Squad.pool() and wildcard_squad(): exact MILP squad rebuild.
+
+h2h_facts.py additions (2026-10-20): TRANSFER LEDGER section (each manager's
+in/out this GW with immediate points swing) and PATTERNS & STREAKS section
+(win/loss streaks, season grudge records, repeated captains, repeat ghosts via
+automatic_subs). Both run automatically; quote updates from them.

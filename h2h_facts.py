@@ -67,6 +67,90 @@ def resolve_autosubs(picks, mins):
     return xi, subbed
 
 
+
+
+def transfers_section(gw, entries, el, tm, lp):
+    """Weekly transfer ledger: who each manager moved in/out this GW and the
+    immediate points of each side of the trade."""
+    print("\n--- TRANSFER LEDGER (this GW) ---")
+    for eid, name in entries.items():
+        trs = [t for t in fetch(f"entry/{eid}/transfers/") if t["event"] == gw]
+        if not trs:
+            continue
+        for t in trs:
+            i, o = t["element_in"], t["element_out"]
+            print(f"  {name:7} OUT {el[o]['web_name']:15}({tm[el[o]['team']]}) {lp.get(o,0):3} pts"
+                  f"   IN {el[i]['web_name']:15}({tm[el[i]['team']]}) {lp.get(i,0):3} pts"
+                  f"   swing {lp.get(i,0)-lp.get(o,0):+d}")
+
+
+def patterns_section(gw, entries, el, tm, matches, livepts):
+    """Cross-week scans: streaks, grudges, captain habits, repeat ghosts, records."""
+    names = list(entries.values())
+    res = {n: [] for n in names}       # 'W'/'L'/'D' per gw
+    h2h = {}                            # (a,b) -> [a wins, b wins]
+    for e in range(1, gw + 1):
+        for r in matches[e]:
+            a, b = entries[r["entry_1_entry"]], entries[r["entry_2_entry"]]
+            pa, pb = r["entry_1_points"], r["entry_2_points"]
+            if pa == pb == 0:
+                continue
+            res[a].append("W" if pa > pb else ("D" if pa == pb else "L"))
+            res[b].append("W" if pb > pa else ("D" if pa == pb else "L"))
+            k = tuple(sorted([a, b]))
+            h2h.setdefault(k, {a: 0, b: 0, "d": 0})
+            if pa > pb: h2h[k][a] += 1
+            elif pb > pa: h2h[k][b] += 1
+            else: h2h[k]["d"] += 1
+    print("\n--- PATTERNS & STREAKS (GW1-" + str(gw) + ") ---")
+    for n in names:
+        r = res[n]
+        if not r:
+            continue
+        cur = 1
+        while cur < len(r) and r[-cur - 1] == r[-1]:
+            cur += 1
+        if cur >= 2:
+            word = {"W": "won", "L": "lost", "D": "drawn"}[r[-1]]
+            print(f"  STREAK: {n} has {word} {cur} in a row")
+    for (x, y), v in sorted(h2h.items()):
+        wx, wy = v[x], v[y]
+        if wx + wy >= 2 and (wx == 0 or wy == 0) and v["d"] == 0:
+            dom, sub = (x, y) if wx > wy else (y, x)
+            print(f"  GRUDGE: {dom} is {max(wx,wy)}-0 against {sub} this season")
+    caps = {n: [] for n in names}
+    ghosts = {}
+    for e in range(1, gw + 1):
+        for eid, name in entries.items():
+            try:
+                p = fetch(f"entry/{eid}/event/{e}/picks/")
+            except Exception:
+                continue
+            c = next(x for x in p["picks"] if x["is_captain"])
+            caps[name].append(el[c["element"]]["web_name"])
+            ghosted = {a["element_out"] for a in p.get("automatic_subs") or []}
+            ghosted |= {x["element"] for x in p["picks"] if x["position"] <= 11
+                        and livepts[e].get(x["element"], (0, 0))[1] == 0}
+            for g in ghosted:
+                ghosts.setdefault((name, el[g]["web_name"]), 0)
+                ghosts[(name, el[g]["web_name"])] += 1
+    for n, cl in caps.items():
+        if len(cl) >= 3 and len(set(cl)) == 1:
+            print(f"  CAPTAIN HABIT: {n} has captained {cl[0]} every single week")
+        else:
+            last = cl[-1] if cl else None
+            run = 0
+            for c in reversed(cl):
+                if c == last: run += 1
+                else: break
+            if run >= 3:
+                print(f"  CAPTAIN HABIT: {n} has captained {last} {run} weeks running")
+    for (n, player), cnt in sorted(ghosts.items(), key=lambda kv: -kv[1]):
+        if cnt >= 2:
+            print(f"  REPEAT GHOST: {n} has started {player} {cnt} times for 0 minutes")
+
+
+
 def main():
     boot = fetch("bootstrap-static/")
     gw = int(sys.argv[1]) if len(sys.argv) > 1 else max(
@@ -177,6 +261,11 @@ def main():
         fb = {x["element"] for x in data[b]["picks"]}
         print(f"  {a}-{b}: {len(xa & xb)}/{len(fa & fb)}", end="")
     print()
+
+    transfers_section(gw, entries, el, tm, lp)
+    livepts = {e: {x["id"]: (x["stats"]["total_points"], x["stats"]["minutes"])
+                   for x in fetch(f"event/{e}/live/")["elements"]} for e in range(1, gw + 1)}
+    patterns_section(gw, entries, el, tm, matches, livepts)
 
     print("\n--- TOP GW SCORERS (owned by someone in the league) ---")
     owned = {x["element"] for v in data.values() for x in v["picks"]}
