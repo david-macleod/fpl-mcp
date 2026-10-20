@@ -87,7 +87,8 @@ Format, matching the established style in the thread:
 
 *Gameweek N*
 
-<one 😎/😡 per gameweek played, oldest first> <H2H points> <first name> <chips still available>
+<one 😎/😡 per gameweek played, oldest first, LAST 6 GAMEWEEKS ONLY once more
+than 6 have been played (David's instruction 2026-10-20)> <H2H points> <first name> <chips still available>
 ...one row per manager, in league table order...
 
 Then THREE short paragraphs of narrative. Dry, understated, banter-led. The GW2

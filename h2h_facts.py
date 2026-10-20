@@ -251,7 +251,7 @@ def main():
                 totals[n] += 3 if mine > theirs else (1 if mine == theirs else 0)
                 pf[n] += mine
     for n in sorted(entries.values(), key=lambda n: (-totals[n], -pf[n])):
-        print(f"  {runs[n]} {totals[n]} {n}  (pf {pf[n]})")
+        print(f"  {runs[n][-6:]} {totals[n]} {n}  (pf {pf[n]})")
 
     print("\n--- SQUAD OVERLAP (XI shared / full-15 shared) ---")
     for a, b in combinations(entries.values(), 2):
