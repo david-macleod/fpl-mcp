@@ -84,8 +84,12 @@ def transfers_section(gw, entries, el, tm, lp):
                   f"   swing {lp.get(i,0)-lp.get(o,0):+d}")
 
 
-def patterns_section(gw, entries, el, tm, matches, livepts):
-    """Cross-week scans: streaks, grudges, captain habits, repeat ghosts, records."""
+def patterns_section(gw, entries, el, tm, matches, livepts, prov=None):
+    """Cross-week scans: streaks, grudges, captain habits, repeat ghosts, records.
+
+    ``prov`` maps chat name -> provisional score for the in-flight gameweek;
+    official match points lag until lockdown, so the current week uses these.
+    """
     names = list(entries.values())
     res = {n: [] for n in names}       # 'W'/'L'/'D' per gw
     h2h = {}                            # (a,b) -> [a wins, b wins]
@@ -93,6 +97,8 @@ def patterns_section(gw, entries, el, tm, matches, livepts):
         for r in matches[e]:
             a, b = entries[r["entry_1_entry"]], entries[r["entry_2_entry"]]
             pa, pb = r["entry_1_points"], r["entry_2_points"]
+            if e == gw and prov:
+                pa, pb = prov[a], prov[b]
             if pa == pb == 0:
                 continue
             res[a].append("W" if pa > pb else ("D" if pa == pb else "L"))
@@ -265,7 +271,8 @@ def main():
     transfers_section(gw, entries, el, tm, lp)
     livepts = {e: {x["id"]: (x["stats"]["total_points"], x["stats"]["minutes"])
                    for x in fetch(f"event/{e}/live/")["elements"]} for e in range(1, gw + 1)}
-    patterns_section(gw, entries, el, tm, matches, livepts)
+    patterns_section(gw, entries, el, tm, matches, livepts,
+                     prov={n: v["provisional"] for n, v in data.items()})
 
     print("\n--- TOP GW SCORERS (owned by someone in the league) ---")
     owned = {x["element"] for v in data.values() for x in v["picks"]}
