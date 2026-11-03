@@ -91,7 +91,11 @@ Format, matching the established style in the thread:
 than 6 have been played (David's instruction 2026-10-20)> <H2H points> <first name> <chips still available>
 ...one row per manager, in league table order...
 
-Then THREE short paragraphs of narrative. Dry, understated, banter-led. The GW2
+Then THREE short paragraphs of narrative. Dry, understated, banter-led.
+LENGTH: David asked after GW9 (2026-11-03) for the next update to be a bit
+shorter. GW9's narrative ran about 210 words; aim for 130 to 160, two or three
+sentences per paragraph, one idea per sentence, cut the second joke when a
+paragraph has two. The GW2
 2026/27 update (docs/h2h_update_exemplar.txt) is the calibration point David
 signed off as the sweet spot for length/stats/banter: one or two woven-in stats
 maximum, the rest of the numbers live in the chart, do not reference the chart
