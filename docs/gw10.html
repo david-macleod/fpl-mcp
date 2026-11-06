@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GW10 Report · Generational Talents</title>
+<meta name="description" content="Fantasy Premier League gameweek
+ 10 team report: transfers, chip decision, starting XI and
+ captaincy.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#080D14; --ink-2:#0D141E; --panel:#111A26; --line:#1E2A3A;
+  --chalk:#E8EDF2; --mute:#7D8FA3; --lime:#C6F24E; --amber:#FFAE3B;
+  --red:#FF5C6E; --grass:#12301F; --grass-2:#164026;
+  --display:"Avenir Next Condensed","HelveticaNeue-CondensedBold",
+            "Arial Narrow",sans-serif;
+  --body:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--chalk);font-family:var(--body);
+  line-height:1.6;font-size:16px;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%,#16283A 0%,transparent 60%),
+    repeating-linear-gradient(90deg,transparent 0 79px,#ffffff05 79px 80px);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+
+/* masthead */
+header.mast{padding:72px 0 40px;border-bottom:2px solid var(--line);
+  position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--lime);margin:0 0 18px}
+.mast h1{font-family:var(--display);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(44px,9vw,104px);line-height:.88;margin:0;
+  text-transform:uppercase}
+.mast h1 .gw{color:var(--lime)}
+.mast .sub{font-size:17px;color:var(--mute);margin:18px 0 0;max-width:52ch}
+.mast .big-n{position:absolute;top:40px;right:-8px;font-family:var(--display);
+  font-size:clamp(120px,22vw,260px);line-height:.8;color:#ffffff07;
+  font-weight:700;pointer-events:none;user-select:none}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 8px}
+.stats div{background:var(--ink-2);padding:20px 18px}
+.stats dt{font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.stats dd{margin:0;font-family:var(--display);font-size:32px;
+  letter-spacing:-.01em}
+.stats dd.lime{color:var(--lime)}
+
+section{margin:64px 0 0}
+h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.01em;
+  font-size:clamp(26px,4vw,40px);margin:0 0 24px;display:flex;
+  align-items:baseline;gap:16px;border-bottom:1px solid var(--line);
+  padding-bottom:14px}
+h2 .n{font-family:var(--mono);font-size:12px;color:var(--lime);
+  letter-spacing:.2em}
+h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;
+  font-size:18px;margin:0 0 14px;color:var(--chalk)}
+h3 .sub{font-family:var(--body);text-transform:none;letter-spacing:0;
+  color:var(--mute);font-size:13px;font-weight:400}
+
+/* pitch */
+.formation{font-family:var(--mono);color:var(--lime);font-size:13px;
+  letter-spacing:.2em;margin:0 0 18px}
+.pitch{position:relative;border:1px solid var(--line);border-radius:4px;
+  padding:32px 16px;display:flex;flex-direction:column;gap:26px;
+  overflow:hidden}
+.turf{position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(180deg,var(--grass-2),var(--grass)),
+    repeating-linear-gradient(180deg,#ffffff08 0 56px,transparent 56px 112px);}
+.turf::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:#ffffff22}
+.turf::after{content:"";position:absolute;left:50%;top:50%;width:132px;
+  height:132px;border:1px solid #ffffff22;border-radius:50%;
+  transform:translate(-50%,-50%)}
+.line{position:relative;z-index:1;display:flex;justify-content:center;
+  gap:clamp(6px,2.4vw,30px);flex-wrap:wrap}
+
+.shirt-card{margin:0;width:92px;text-align:center;
+  animation:rise .5s cubic-bezier(.2,.7,.3,1) backwards}
+.line-gkp .shirt-card{animation-delay:.05s}
+.line-def .shirt-card{animation-delay:.12s}
+.line-mid .shirt-card{animation-delay:.19s}
+.line-fwd .shirt-card{animation-delay:.26s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.shirt{position:relative;width:52px;margin:0 auto 8px;filter:
+  drop-shadow(0 6px 10px #0006)}
+.shirt svg{width:100%;display:block}
+.shirt-card.small{width:74px}
+.shirt-card.small .shirt{width:38px}
+.armband{position:absolute;right:-8px;top:-6px;width:24px;height:24px;
+  border-radius:50%;background:var(--amber);color:#1A1200;font-family:var(--mono);
+  font-size:12px;font-weight:700;display:grid;place-items:center;
+  border:2px solid var(--ink)}
+.armband.vice{background:var(--chalk);color:#10151C}
+figcaption b{display:block;font-family:var(--display);font-size:15px;
+  letter-spacing:.02em;line-height:1.15}
+figcaption .meta{display:block;font-family:var(--mono);font-size:10px;
+  color:#B9C6D4;margin-top:3px}
+figcaption .opp{display:block;font-family:var(--mono);font-size:10px;
+  color:#8FA0B2;margin-top:2px}
+.d{display:inline-block;width:7px;height:7px;border-radius:2px;
+  margin-right:5px;vertical-align:middle}
+.d2{background:#3FCF6A}.d3{background:#C9C13F}.d4{background:#E08A3C}
+.d5{background:var(--red)}
+
+/* bench */
+.bench{margin-top:34px}
+.bench-list{list-style:none;margin:0;padding:0;display:flex;
+  gap:clamp(8px,2vw,24px);flex-wrap:wrap}
+.bench-list li{display:flex;align-items:flex-start;gap:8px;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  padding:14px 16px 12px}
+.ord{font-family:var(--mono);font-size:11px;color:var(--lime);
+  border:1px solid var(--line);border-radius:3px;padding:2px 6px}
+.ord.gk{color:var(--amber);border-color:#3A2E18}
+.bench-list .gk-slot{border-color:#3A2E18;margin-right:6px}
+
+/* transfers */
+table{width:100%;border-collapse:collapse;font-size:15px}
+.transfers th{font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--mute);text-align:left;
+  padding:0 14px 12px;font-weight:400}
+.transfers td{padding:14px;border-top:1px solid var(--line);
+  vertical-align:middle}
+.transfers b{font-family:var(--display);font-size:17px;letter-spacing:.02em;
+  display:block}
+.transfers span{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.transfers .out b{color:var(--red)}
+.transfers .in b{color:var(--lime)}
+.transfers .arrow{color:var(--mute);font-size:20px;width:34px;
+  text-align:center}
+.transfers .why{color:var(--mute);font-size:14px;max-width:34ch}
+
+/* chips */
+.decision{font-size:18px;border-left:3px solid var(--lime);padding-left:18px;
+  margin:0 0 28px;max-width:70ch}
+.chip-halves{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px}
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+  padding:14px 16px}
+.chip b{font-family:var(--display);font-size:15px;letter-spacing:.04em;
+  text-transform:uppercase;display:block}
+.chip .status{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  display:block;margin-top:6px}
+.chip.available{border-left:3px solid var(--lime)}
+.chip.available .status{color:var(--lime)}
+.chip.used{opacity:.5;border-left:3px solid var(--mute)}
+.chip.used .status{color:var(--mute)}
+.chip.locked{border-left:3px solid var(--amber)}
+.chip.locked .status{color:var(--amber)}
+.chip em{display:block;font-style:normal;font-size:11px;color:var(--mute);
+  margin-top:6px;line-height:1.4}
+
+/* captain + notes */
+.captains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;margin-bottom:26px}
+.cap-card{background:var(--panel);border:1px solid var(--line);
+  border-top:3px solid var(--amber);border-radius:4px;padding:22px 24px}
+.cap-card.vice{border-top-color:var(--chalk)}
+.cap-card .role{font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--amber)}
+.cap-card.vice .role{color:var(--mute)}
+.cap-card .who{font-family:var(--display);font-size:34px;line-height:1.05;
+  margin:10px 0 4px;text-transform:uppercase}
+.cap-card .fx{font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+.note{background:var(--ink-2);border:1px solid var(--line);border-radius:4px;
+  padding:22px 26px;margin:0 0 16px}
+.note p{margin:0 0 12px;color:#C3CEDA}.note p:last-child{margin:0}
+.note.warn{border-left:3px solid var(--amber)}
+
+.caveats{margin:0;padding:0 0 0 22px;color:#C3CEDA;max-width:76ch}
+.caveats li{margin:0 0 12px}
+
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--mute);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px 64px}
+  .shirt-card{width:72px}.shirt{width:42px}
+  .transfers .why{display:none}
+  .chip-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* tabs (CSS only - no script) */
+.tabsw input{position:absolute;opacity:0;pointer-events:none}
+nav.tabs{display:flex;gap:6px;margin:26px 0 0;border-bottom:2px solid var(--line)}
+nav.tabs label{font-family:var(--display);text-transform:uppercase;
+  letter-spacing:.08em;font-size:14px;padding:11px 20px;cursor:pointer;
+  color:var(--mute);border:1px solid transparent;border-bottom:none;
+  border-radius:4px 4px 0 0;user-select:none}
+nav.tabs label:hover{color:var(--chalk)}
+.panel{display:none}
+#t-report:checked~nav.tabs label[for=t-report],
+#t-sheet:checked~nav.tabs label[for=t-sheet]{
+  color:var(--ink);background:var(--lime);border-color:var(--lime)}
+#t-report:checked~.p-report{display:block}
+#t-sheet:checked~.p-sheet{display:block}
+
+/* compressed team sheet - built to fit one screenshot */
+.sheet{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+  gap:20px;margin:20px 0 0;align-items:start}
+.sheet h3{margin:0 0 10px;font-size:15px;letter-spacing:.12em}
+.sheet .card{background:var(--ink-2);border:1px solid var(--line);
+  border-radius:4px;padding:16px 18px}
+.sheet .mini .pitch{padding:14px 6px;gap:11px}
+.sheet .mini .shirt-card{width:62px}
+.sheet .mini .shirt{width:34px;margin-bottom:5px}
+.sheet .mini figcaption b{font-size:12px}
+.sheet .mini figcaption .meta,.sheet .mini figcaption .opp{font-size:9px}
+.sheet .mini .armband{width:18px;height:18px;font-size:9px;right:-6px;top:-4px}
+.sheet .mini .bench{margin-top:14px}
+.swaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  margin:14px 0 2px}
+.swap{display:flex;align-items:center;justify-content:center;gap:4px;
+  background:var(--ink-2);border:1px solid var(--line);border-radius:14px;
+  padding:8px 4px 4px}
+.swap .shirt-card{width:72px;animation:none}
+.swap .shirt-card:first-of-type{opacity:.5;filter:grayscale(.5)}
+.swap-arrow{color:var(--lime);font-size:22px;line-height:1;flex:none}
+.sheet .mini .bench-list li{padding:8px 10px 6px}
+.sheet .mini .bench-list{gap:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:0 0 12px}
+.facts div{background:var(--ink-2);padding:8px 12px}
+.facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.facts dd{margin:0;font-family:var(--display);font-size:19px;line-height:1.1}
+.facts dd.lime{color:var(--lime)}
+.facts dd .dim{color:var(--mute);font-size:15px}
+.verdict{background:var(--ink-2);border:1px solid var(--line);
+  border-left:3px solid var(--amber);border-radius:4px;padding:14px 16px}
+.verdict p{margin:0 0 8px;font-size:13.2px;line-height:1.5;color:#D2DCE6}
+.verdict p:last-of-type{margin:0}
+@media (max-width:900px){.sheet{grid-template-columns:1fr}}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="shirt-clip"><path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z"/></clipPath></defs></svg>
+<div class="wrap">
+
+<header class="mast">
+  <div class="big-n" aria-hidden="true">10</div>
+  <p class="kicker">Gameweek 10 · Team Report</p>
+  <h1>Generational Talents<br><span class="gw">GW10</span></h1>
+  <p class="sub">Deadline Fri 6 Nov, 18:30 UK - EXECUTED. Entry 3593814.
+     Decisions and the reasoning behind them.</p>
+</header>
+
+<div class="tabsw">
+  <input type="radio" name="tabs" id="t-report" checked>
+  <input type="radio" name="tabs" id="t-sheet">
+  <nav class="tabs">
+    <label for="t-report" data-tab="report">Full report</label>
+    <label for="t-sheet" data-tab="sheet">Team sheet</label>
+  </nav>
+
+  <div class="panel p-report">
+    
+      <dl class="stats">
+        <div><dt>Squad value</dt><dd>£99.2m</dd></div>
+        <div><dt>In the bank</dt><dd>£0.9m</dd></div>
+        <div><dt>Transfers</dt><dd class="lime">1 made of 1 free</dd></div>
+        <div><dt>Projected XI</dt><dd>66<span
+          style="font-size:15px;color:var(--mute)"> pts</span></dd></div>
+      </dl>
+
+    <section id="xi">
+      <h2><span class="n">01</span> Starting XI</h2>
+      <p class="formation">FORMATION 5-3-2</p>
+      <div class="pitch"><div class="turf"></div><div class="line line-gkp">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#EF0107"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Raya</b>
+          <span class="meta">ARS · £6.1m</span><span class="opp"><i class="d d2"></i>HUL (H)</span>
+        </figcaption>
+      </figure></div><div class="line line-def">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#EF0107"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Konsa</b>
+          <span class="meta">ARS · £4.8m</span><span class="opp"><i class="d d2"></i>HUL (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg><span class="armband vice" title="Vice-captain">V</span></div>
+        <figcaption>
+          <b>De Cuyper</b>
+          <span class="meta">BHA · £5.2m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#003399"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Tarkowski</b>
+          <span class="meta">EVE · £6.1m</span><span class="opp"><i class="d d2"></i>COV (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Gvardiol</b>
+          <span class="meta">MCI · £5.7m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Bogle</b>
+          <span class="meta">LEE · £4.7m</span><span class="opp"><i class="d d3"></i>TOT (H)</span>
+        </figcaption>
+      </figure></div><div class="line line-mid">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Groß</b>
+          <span class="meta">BHA · £5.9m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#034694"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Neto</b>
+          <span class="meta">CHE · £6.5m</span><span class="opp"><i class="d d3"></i>SUN (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Cherki</b>
+          <span class="meta">MCI · £7.8m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure></div><div class="line line-fwd">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg><span class="armband" title="Captain">C</span></div>
+        <figcaption>
+          <b>Haaland</b>
+          <span class="meta">MCI · £15.7m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#C8102E"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Isak</b>
+          <span class="meta">LIV · £9.1m</span><span class="opp"><i class="d d2"></i>CRY (A)</span>
+        </figcaption>
+      </figure></div></div>
+      
+    <section class="bench">
+      <h3>Bench <span class="sub">reserve keeper, then outfield
+        substitution order</span></h3>
+      <ol class="bench-list"><li class="gk-slot"><span class="ord gk">GK</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Verbruggen</b>
+          <span class="meta">BHA · £4.5m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">1</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#241F20"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#241F20"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#241F20"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Barnes</b>
+          <span class="meta">NEW · £6.1m</span><span class="opp"><i class="d d3"></i>FUL (A)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">2</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Calvert-Lewin</b>
+          <span class="meta">LEE · £6.0m</span><span class="opp"><i class="d d3"></i>TOT (H)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">3</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#E30613"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#E30613"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#E30613"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Janelt</b>
+          <span class="meta">BRE · £5.0m</span><span class="opp"><i class="d d4"></i>BHA (A)</span>
+        </figcaption>
+      </figure></li></ol>
+    </section>
+    </section>
+
+    
+    <section id="transfers">
+      <h2><span class="n">02</span> Transfers</h2>
+      <table class="transfers">
+        <thead><tr><th>Out</th><th></th><th>In</th><th>Rationale</th></tr>
+        </thead>
+        <tbody>
+      <tr>
+        <td class="out"><b>Davis</b><span>IPS ·
+            £4.0m</span></td>
+        <td class="arrow" aria-hidden="true">&rarr;</td>
+        <td class="in"><b>Konsa</b><span>ARS ·
+            £4.8m</span></td>
+        <td class="why">Davis is the lowest-rated player in the squad on 11 points from ten gameweeks. Konsa is the highest-rated defender the budget reaches, 7.4 with model and form agreeing at 7.0 and 7.6, named beside Gabriel at home to Hull, who are rated the weakest side in the division. Worth 3.2 to the eleven, the largest single move available by a point.</td>
+      </tr></tbody>
+      </table>
+    </section>
+    
+    <section id="chips">
+      <h2><span class="n">03</span> Chips</h2>
+      <p class="decision">No chip in Gameweek 10, and the chip calendar is now tight enough to be stated as a calendar. Three first-half chips remain and must be played by Gameweek 19, so nine gameweeks for three chips, one of which has a fixture pencilled in.
+
+Triple Captain: Haaland at Forest rates 8.3. Fulham at home in Gameweek 11, the first match after the international break, rates 9.2, and so does Hull at home in Gameweek 16. Spurs at home in Gameweek 19, which was on the list, has been re-rated to difficulty 3 and drops to 8.0. The chip is held for Fulham, and the notes now say to play it there unless the press names that specific match for a rest. This is the third hold in a row on fixture quality; the Ipswich week is the one that cost points, and the rule that caused it has been changed.
+
+Bench Boost: after the transfer the bench is Verbruggen at home to Brentford, Barnes at Fulham, Calvert-Lewin at home to Spurs and Janelt at Brighton. That projects 16, comfortably the best bench this squad has had. It is still held, for two reasons: Calvert-Lewin missed training on Thursday and is a 75% flag, and Janelt&#x27;s fixture is difficulty 4. A bench of four fit starters on kinder fixtures is worth waiting for, but not indefinitely: 16 is the bar, and the notes say not to let it drift past Gameweek 16.
+
+Free Hit: there are no blank gameweeks before Gameweek 19, so this chip will be spent on an ordinary week where the squad&#x27;s fixtures are collectively poor and the field&#x27;s are good. That week has not arrived.</p>
+      <div class="chip-halves"><div class="chip-half"><h3>GW1-19</h3><div class="chip-grid">
+          <div class="chip used">
+            <b>Wildcard</b>
+            <span class="status">USED</span>
+            <em>Played GW6 - squad rebuilt around Haaland</em>
+          </div>
+          <div class="chip available">
+            <b>Free Hit</b>
+            <span class="status">AVAILABLE</span>
+            <em>Held - no blank gameweeks before GW19; must be placed GW12-19</em>
+          </div>
+          <div class="chip available">
+            <b>Bench Boost</b>
+            <span class="status">AVAILABLE</span>
+            <em>Held - bench projects 16, the best so far, with one doubt in it</em>
+          </div>
+          <div class="chip available">
+            <b>Triple Captain</b>
+            <span class="status">AVAILABLE</span>
+            <em>Held for GW11 FUL (H) 9.2; Forest away rates 8.3</em>
+          </div></div></div><div class="chip-half"><h3>GW20-38</h3><div class="chip-grid">
+          <div class="chip available">
+            <b>Wildcard</b>
+            <span class="status">AVAILABLE</span>
+            <em>Second-half instance, untouched</em>
+          </div>
+          <div class="chip available">
+            <b>Free Hit</b>
+            <span class="status">AVAILABLE</span>
+            <em>Second-half instance, untouched</em>
+          </div>
+          <div class="chip available">
+            <b>Bench Boost</b>
+            <span class="status">AVAILABLE</span>
+            <em>Second-half instance, untouched</em>
+          </div>
+          <div class="chip available">
+            <b>Triple Captain</b>
+            <span class="status">AVAILABLE</span>
+            <em>Second-half instance, untouched</em>
+          </div></div></div></div>
+    </section>
+    
+        <section id="captain">
+          <h2><span class="n">04</span> Captaincy</h2>
+          <div class="captains">
+              <div class="cap-card">
+                <div class="role">Captain</div>
+                <div class="who">Haaland</div>
+                <div class="fx">MCI · NFO (A) ·
+                  proj 7.9 pts</div>
+              </div>
+              <div class="cap-card vice">
+                <div class="role">Vice-captain</div>
+                <div class="who">De Cuyper</div>
+                <div class="fx">BHA · BRE (H) ·
+                  proj 7.3 pts</div>
+              </div></div>
+          <div class="note"><p>Haaland (MCI) captains at Nottingham Forest, with De Cuyper (BHA) as vice.</p><p>Haaland is top on both measures, 7.9 blended and 8.3 on the fixture alone; City&#x27;s trip to Forest is rated difficulty 2 for them. He returned 2 last week as Brighton won 1-0 at the Etihad, which is the first blank in four, and City have a fully fit squad with no rest hint in the Friday press.</p><p>De Cuyper is vice over Isak on rating, 7.3 to 6.2, and on timing: Brighton play on Sunday, a day after City, so a late team-sheet surprise at the City Ground is covered.</p></div>
+        </section>
+
+    <section id="reasoning"><h2><span class="n">06</span> Decision process</h2><div class="note warn"><h3>Gameweek 9: 37 points, and 19 of the bench&#x27;s</h3><p>37 against an average of 47, and the overall rank fell from 3.00 million to 3.75 million. Haaland returned 2 as captain. Isak returned 2 on debut against Arsenal. The three Brighton starters at the Etihad returned 9, 2 and 5 as Brighton won 1-0, which was the right result for De Cuyper and the wrong one for the three City players in the same eleven.</p><p>The bench scored 19, and 11 of that was Verbruggen, left out for Raya on the numbers: Raya rated a point higher going to Anfield than Verbruggen did going to the Etihad. Raya returned 5. That is the variance of picking one keeper from two in bad fixtures, not a process error, but it is the fourth week running the bench has outscored at least one starter by a distance, and the Bench Boost section above is where that pressure goes.</p></div><div class="note default"><h3>Davis out, Konsa in</h3><p>Davis has 11 points in ten gameweeks and rated 2.4 for this one at home to Bournemouth. He was bought on the wildcard as a £4.0m enabler who starts every week, and he has started every week; he has simply not scored. Selling him is costless to the eleven and raises £4.0m.</p><p>Konsa rates 7.4, the highest of any defender under £7.4m this week, and the two halves of that rating agree: 7.0 on the fixture, 7.6 on form. Hull are rated the weakest side in the league, Arsenal are at home, and Konsa is named beside Gabriel with Saliba still only in contention for minutes off the bench. There was a knee concern from midweek in Prague that Arteta does not believe is serious, and the data lists him at 100%.</p><p>The move is worth 3.2 to the eleven, a point clear of the next option, and it changes the shape: Konsa comes in, Barnes drops to the bench, and the side plays 5-3-2 with five defenders who all rate above the midfielder they displace.</p></div><div class="note default"><h3>Cherki: started, and on notice</h3><p>Cherki has not started in three of the last four league matches: 0, 45 and 35 minutes, for 1 point in total. The notes said a third benching would make him a sale. The free transfer went to Konsa instead because it was worth twice as much to the eleven, and a second move at -4 was priced and rejected.</p><p>He starts because his rating of 4.6, which already prices the rotation, still beats Barnes at 4.2, and because Barnes is first on the bench and plays ninety minutes: if Cherki records no minutes, Barnes comes on, so the slot returns the better of the two. If Cherki is left out again, he becomes the Gameweek 11 transfer, with the international break to see whether the number ten is Foden&#x27;s now.</p></div><div class="note default"><h3>Every starter checked against Friday&#x27;s press</h3><p>Tarkowski starts tonight at home to Coventry, with Moyes keeping changes to a minimum. Bogle at wing-back for Leeds; Raya and Konsa in Arsenal&#x27;s predicted eleven; Gvardiol back in City&#x27;s defence with Dias, and Cherki named at ten with the caveat above; De Cuyper and Groß in Brighton&#x27;s 4-2-3-1 with Kadioglu hoped to return around them; Neto in Chelsea&#x27;s side at Sunderland, in one of two roles; Isak leading Liverpool&#x27;s line at Selhurst Park after being rested in Europe. Haaland confirmed.</p><p>Calvert-Lewin missed training on Thursday with the foot; Farke is &#x27;carefully optimistic&#x27;. He is third on the bench. Joelinton&#x27;s injury weakens Newcastle&#x27;s midfield behind Barnes, which is noted but does not change his bench slot.</p></div></section>
+
+    
+    <section id="caveats">
+      <h2><span class="n">05</span> What this model cannot see</h2>
+      <ul class="caveats"><li>Holding the Triple Captain at 8.3 for a 9.2 fixture two weeks away is the same bet as the last two weeks. The arithmetic is a near-wash each time; three near-washes in a row mean the accumulated cost of being wrong is real if Haaland hauls at Forest.</li><li>The bench projects 16 and is not boosted. If Verbruggen keeps a clean sheet and Barnes returns, the held chip will have been worth more this week than it is likely to be worth later.</li><li>Konsa&#x27;s knee was a midweek concern and Saliba is back in contention. Neither threatens this week; both could threaten the weeks after.</li><li>Five of the eleven are defenders, three of whom rate under 5. That is the shape the squad&#x27;s midfield options force, not a plan.</li></ul>
+    </section>
+  </div>
+
+  <div class="panel p-sheet">
+      <div class="sheet">
+        <div>
+          <h3>Generational Talents · 5-3-2</h3>
+          <div class="mini"><div class="pitch"><div class="turf"></div><div class="line line-gkp">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#EF0107"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Raya</b>
+          <span class="meta">ARS · £6.1m</span><span class="opp"><i class="d d2"></i>HUL (H)</span>
+        </figcaption>
+      </figure></div><div class="line line-def">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#EF0107"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Konsa</b>
+          <span class="meta">ARS · £4.8m</span><span class="opp"><i class="d d2"></i>HUL (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg><span class="armband vice" title="Vice-captain">V</span></div>
+        <figcaption>
+          <b>De Cuyper</b>
+          <span class="meta">BHA · £5.2m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#003399"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Tarkowski</b>
+          <span class="meta">EVE · £6.1m</span><span class="opp"><i class="d d2"></i>COV (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Gvardiol</b>
+          <span class="meta">MCI · £5.7m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Bogle</b>
+          <span class="meta">LEE · £4.7m</span><span class="opp"><i class="d d3"></i>TOT (H)</span>
+        </figcaption>
+      </figure></div><div class="line line-mid">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Groß</b>
+          <span class="meta">BHA · £5.9m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#034694"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Neto</b>
+          <span class="meta">CHE · £6.5m</span><span class="opp"><i class="d d3"></i>SUN (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Cherki</b>
+          <span class="meta">MCI · £7.8m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure></div><div class="line line-fwd">
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#6CABDD"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg><span class="armband" title="Captain">C</span></div>
+        <figcaption>
+          <b>Haaland</b>
+          <span class="meta">MCI · £15.7m</span><span class="opp"><i class="d d2"></i>NFO (A)</span>
+        </figcaption>
+      </figure>
+      <figure class="shirt-card normal">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#C8102E"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Isak</b>
+          <span class="meta">LIV · £9.1m</span><span class="opp"><i class="d d2"></i>CRY (A)</span>
+        </figcaption>
+      </figure></div></div>
+    <section class="bench">
+      <h3>Bench <span class="sub">reserve keeper, then outfield
+        substitution order</span></h3>
+      <ol class="bench-list"><li class="gk-slot"><span class="ord gk">GK</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#0057B8"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Verbruggen</b>
+          <span class="meta">BHA · £4.5m</span><span class="opp"><i class="d d3"></i>BRE (H)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">1</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#241F20"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#241F20"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#241F20"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Barnes</b>
+          <span class="meta">NEW · £6.1m</span><span class="opp"><i class="d d3"></i>FUL (A)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">2</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Calvert-Lewin</b>
+          <span class="meta">LEE · £6.0m</span><span class="opp"><i class="d d3"></i>TOT (H)</span>
+        </figcaption>
+      </figure></li><li><span class="ord">3</span>
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0.0" y="0" width="10.7" height="60" fill="#E30613"/><rect x="10.7" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="21.4" y="0" width="10.7" height="60" fill="#E30613"/><rect x="32.1" y="0" width="10.7" height="60" fill="#FFFFFF"/><rect x="42.8" y="0" width="10.7" height="60" fill="#E30613"/><rect x="53.5" y="0" width="10.7" height="60" fill="#FFFFFF"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Janelt</b>
+          <span class="meta">BRE · £5.0m</span><span class="opp"><i class="d d4"></i>BHA (A)</span>
+        </figcaption>
+      </figure></li></ol>
+    </section></div>
+        </div>
+        <div>
+          <h3>The verdict</h3>
+          
+      <dl class="facts">
+        <div><dt>Captain</dt><dd class="lime">Haaland</dd></div>
+        <div><dt>Vice</dt><dd>De Cuyper</dd></div>
+        <div><dt>Chip played</dt><dd>Wildcard</dd></div>
+        <div><dt>Transfers</dt><dd>1 <span class="dim">(0 points)</span></dd></div>
+        <div><dt>Squad value</dt><dd>£99.2m</dd></div>
+        <div><dt>Projected XI</dt><dd>66 pts</dd></div>
+      </dl>
+          <div class="swaps">
+        <div class="swap">
+          
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#3A64A3"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Davis</b>
+          <span class="meta">IPS</span>
+        </figcaption>
+      </figure>
+          <span class="swap-arrow" aria-label="replaced by">&#10142;</span>
+          
+      <figure class="shirt-card small">
+        <div class="shirt"><svg viewBox="0 0 64 60" aria-hidden="true">
+            <g clip-path="url(#shirt-clip)"><rect x="0" y="0" width="64" height="60" fill="#FFFFFF"/><rect x="13" y="0" width="38" height="60" fill="#EF0107"/></g>
+            <path d="M20 4 L8 12 L2 26 L12 32 L14 56 L50 56 L52 32 L62 26 L56 12 L44 4 C40 10 24 10 20 4 Z" fill="none" stroke="#0C1A12"
+                  stroke-width="2.5"/>
+          </svg></div>
+        <figcaption>
+          <b>Konsa</b>
+          <span class="meta">ARS</span>
+        </figcaption>
+      </figure>
+        </div></div>
+          
+        <div class="verdict">
+          <p>37, average 47, and the eleven points Verbruggen scored at the Etihad were scored on my bench, behind Raya&#x27;s five. Brighton beat City 1-0, which was bad for my three City players, good for my three Brighton players, and somehow bad for all six.</p><p>Davis leaves having contributed eleven points in ten weeks, and Konsa arrives for £4.8m with Hull at the Emirates. Haaland keeps the armband at Forest, and the Triple Captain waits one more week for Fulham at home, which I have now promised in writing three times and intend to honour before anyone checks.</p>
+        </div>
+        </div>
+      </div></div>
+</div>
+
+<script>
+(function(){
+  var map={sheet:'t-sheet',report:'t-report'};
+  function apply(){
+    var id=map[(location.hash||'').replace('#','')];
+    if(id){var el=document.getElementById(id); if(el) el.checked=true;}
+  }
+  apply();
+  window.addEventListener('hashchange',apply);
+  document.querySelectorAll('nav.tabs label').forEach(function(l){
+    l.addEventListener('click',function(){
+      history.replaceState(null,'','#'+l.dataset.tab);
+    });
+  });
+})();
+</script>
+
+<footer>
+  <span>Generated 2026-11-06 15:34 UTC</span>
+  <span>Fantasy Premier League · entry 3593814</span>
+</footer>
+</div>
+</body></html>
