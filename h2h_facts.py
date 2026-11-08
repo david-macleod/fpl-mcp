@@ -206,9 +206,10 @@ def main():
         if cap_used is not cap:  # vice takes the armband
             total += lp[vice["element"]]
         h = p["entry_history"]
+        total -= h["event_transfers_cost"]  # H2H scores are net of hits
         data[name] = {
             "eid": eid, "picks": picks, "xi": xi, "subbed": subbed,
-            "official": h["points"], "provisional": total,
+            "official": h["points"] - h["event_transfers_cost"], "provisional": total,
             "bench_pts": sum(lp[x["element"]] for x in picks if x["multiplier"] == 0),
             "chip": p.get("active_chip"),
             "transfers": h["event_transfers"], "hit": h["event_transfers_cost"],
@@ -229,6 +230,18 @@ def main():
               f"{' -> VICE plays' if v['cap_used'] is not v['cap'] else ''} "
               f"bench:{v['bench_pts']}{subs}"
               + (f"  0-MIN STARTERS: {ghosts}" if ghosts else ""))
+
+    if gw > 1:
+        prev = matches[gw - 1]
+        mism = []
+        for r in prev:
+            for side in ("entry_1", "entry_2"):
+                eid = r[f"{side}_entry"]
+                hp = next(x for x in fetch(f"entry/{eid}/history/")["current"] if x["event"] == gw - 1)
+                net = hp["points"] - hp["event_transfers_cost"]
+                if net != r[f"{side}_points"]:
+                    mism.append(f"{entries[eid]} GW{gw-1}: history net {net} vs H2H {r[f'{side}_points']}")
+        print("\nSELF-CHECK vs locked GW%d: %s" % (gw - 1, "OK, history net of hits == H2H match points" if not mism else "; ".join(mism)))
 
     print("\n--- H2H MATCHUPS (this GW, provisional scores + decomposition) ---")
     for r in matches[gw]:
