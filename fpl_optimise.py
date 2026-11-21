@@ -290,6 +290,52 @@ class Squad:
             })
         return pd.DataFrame(rows)
 
+    # ------------------------------------------------------------------- chips
+
+    def chip_outlook(self, first, last):
+        """What each chip is worth in each gameweek, for timing them together.
+
+        Only one chip can be played per gameweek, so the question is never
+        "is this chip good this week" but "which week gets which chip". This
+        lays the weeks side by side: the best XI total, what the bench would
+        add under Bench Boost, and the top-rated starter, whose rating is
+        what a Triple Captain adds. The captain is chosen on the adjusted
+        rating, not the fixture-only model, so a rotation risk with a big
+        fixture number (Cherki, 9.7 on the model that week) does not outrank
+        a nailed striker.
+
+        Read it as an assignment problem. In Gameweek 11 2026/27 the bench
+        projected 16.5 against 8.7 for the Triple Captain, which looked like
+        a case for boosting - until the table showed the bench at 16-17.5 in
+        every remaining week while the captain's 8.7 existed in only two.
+        The scarce thing gets the week; the flat thing can wait.
+
+        A low ``xi`` week is the Free Hit candidate. Confirm it by solving
+        :func:`wildcard_squad` on ``pool(gw, fut_weight=0)`` and comparing
+        that eleven with this one.
+
+        Future weeks reuse today's form and minutes with that week's fixture,
+        so trust the shape of the table more than any single number in it.
+
+        :returns: list of dicts, one per gameweek: ``gw``, ``xi``, ``bench``,
+            ``bench_names``, ``tc`` (adjusted), ``tc_model`` and ``tc_name``.
+        """
+        rows = []
+        for gw in range(first, last + 1):
+            best = self.best_xi(gw)
+            if not best:
+                continue
+            xi, bench, total = best
+            top = max(xi, key=lambda p: p["adj"])
+            rows.append({
+                "gw": gw, "xi": total,
+                "bench": sum(p["adj"] for p in bench),
+                "bench_names": [p["name"] for p in bench],
+                "tc": top["adj"], "tc_model": top["model"],
+                "tc_name": f"{top['name']} v {top['opp']}",
+            })
+        return rows
+
 
 def wildcard_squad(pool, budget, bench_weight=0.15, exclude=(),
                    per_position=30, cheap_per_position=8, club_limit=3):

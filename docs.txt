@@ -947,3 +947,44 @@ h2h_facts.py additions (2026-10-20): TRANSFER LEDGER section (each manager's
 in/out this GW with immediate points swing) and PATTERNS & STREAKS section
 (win/loss streaks, season grudge records, repeated captains, repeat ghosts via
 automatic_subs). Both run automatically; quote updates from them.
+
+CHIP TIMING (v1.2)
+------------------
+  Squad.chip_outlook(first, last) -> list of dicts, one per gameweek
+    gw, xi (best XI total), bench (what Bench Boost adds), bench_names,
+    tc / tc_model / tc_name (top-rated starter: what Triple Captain adds)
+
+Only one chip can be played per gameweek, so chips are an ASSIGNMENT
+problem, not a weekly yes/no. Lay the weeks side by side and give the
+scarce opportunity its week; the flat one can wait.
+
+GW11 2026/27, the case that prompted it: the bench projected 16.5 against
+8.7 for the Triple Captain, which read as "boost now". The table showed the
+bench at 16-17.5 in EVERY week to GW19, while Haaland's 8.7 existed only in
+GW11 and GW16 - and GW16 was also the bench's best week. Triple Captain
+GW11 + Bench Boost GW16 beat the reverse by about a point and removed the
+risk of the striker being unavailable in December.
+
+Free Hit scouting uses the wildcard solver for one week:
+    pool = sq.pool(gw, fut_weight=0.0)
+    fh   = wildcard_squad(pool, budget, bench_weight=0.02)
+    gain = fh[fh.xi].adj.sum() - best_xi(gw) total
+GW12-15 2026/27 all came out at +5.5 to +6.6: an ordinary week is worth
+about six points to a Free Hit, so only a week where real news guts the XI
+is worth more.
+
+Caveats: future weeks reuse today's form and minutes with that week's
+fixture, so a hot three-game form number (Konsa 10.7 in GW11) tops future
+weeks it has no business topping. Trust the shape, not the single numbers.
+The captain is picked on the adjusted rating, not the raw model, so a
+rotation risk with a big fixture number does not outrank a nailed striker.
+
+Chip write paths, all verified live on entry 3593814:
+  GW6  make_transfers(chip="wildcard")       -> read back "active"
+  GW11 set_lineup(chip="triple_captain")     -> read back "active", captain
+       multiplier 3. The lineup POST carries the chip; no separate call.
+Still unexercised: set_lineup(chip="bench_boost"), make_transfers(chip="free_hit").
+
+VERSION HISTORY (fpl_optimise.py)
+v1.2 - Squad.chip_outlook(): per-gameweek XI / bench / captain table for
+       timing Bench Boost, Triple Captain and Free Hit against each other.
