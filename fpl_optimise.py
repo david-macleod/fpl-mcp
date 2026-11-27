@@ -64,7 +64,7 @@ class Squad:
     """A 15-man squad, rated and optimised for one gameweek."""
 
     def __init__(self, bootstrap, fixtures, history_past, gw_stats,
-                 squad_ids, selling=None):
+                 squad_ids, selling=None, sidelined=None):
         """
         :param dict bootstrap: bootstrap-static payload.
         :param list fixtures: fixtures payload.
@@ -75,7 +75,14 @@ class Squad:
         :param dict selling: ``{element_id: selling_price}`` in 0.1m units.
             Falls back to ``now_cost``, which ignores the 50% sell-on fee, so
             pass real selling prices before planning transfers.
+        :param dict sidelined: ``{element_id: first_gameweek_back}`` for
+            absences with a known end - a suspension, a dated injury. The
+            player rates zero before that gameweek and as fully available
+            from it. Without this the API's flag is applied to every future
+            week alike, so a three-match ban reads as a season-long one and a
+            player back next week reads as never returning.
         """
+        self.sidelined = dict(sidelined or {})
         self.proj = Projector(bootstrap, fixtures, history_past)
         self.elements = {e["id"]: e for e in bootstrap["elements"]}
         self.squad_ids = list(squad_ids)
@@ -116,13 +123,21 @@ class Squad:
 
     def _rate_uncached(self, element_id, gameweek):
         element = self.elements[element_id]
+        back = self.sidelined.get(element_id)
+        if back is not None and gameweek >= back:
+            # Known to be available again: project him without today's flag.
+            element = dict(element, status="a", chance_of_playing_next_round=None)
         p = self.proj.project(element, gameweek)
         if not p:
             return None
+        if back is not None and gameweek < back:
+            p["proj"], p["avail"], p["flag"] = 0.0, 0.0, f"OUT to GW{back}"
         p["model"] = p["proj"]
         p["blend"] = blended(element)
         p["factor"] = self.play_factor(element_id)
         p["adj"] = 0.5 * (p["model"] + p["blend"]) * p["factor"]
+        if back is not None and gameweek < back:
+            p["adj"] = 0.0
         p["sell"] = self.selling.get(element_id, element["now_cost"])
         p["cost"] = element["now_cost"]
         p["mins"] = element["minutes"]
@@ -199,15 +214,31 @@ class Squad:
         new player in the squad - not by comparing the two players directly.
         That is what stops the search from "upgrading" a substitute.
 
+        The future is scored the same way: for each of the next ``horizon``
+        gameweeks the best XI is re-picked from the old squad and from the
+        new one, and the average weekly difference is weighted at 0.6. An
+        earlier version projected THIS week's eleven forward instead, which
+        went wrong whenever the sale was a player who was not going to play:
+        it kept "crediting" Saka, Joao Pedro and a suspended Tarkowski with
+        future points and ranked selling them below selling fit players.
+        Pass ``sidelined`` to the constructor so known absences end when
+        they really end.
+
         :param bank: money in hand, 0.1m units.
         :param free: free transfers available; moves beyond this cost ``hit``.
-        :param horizon: gameweeks beyond this one to weight at 0.6.
-        :returns: list of dicts, best net gain first.
+        :param horizon: gameweeks beyond this one, averaged and weighted 0.6.
+        :returns: list of dicts, best net gain first. ``fut_gain`` is the
+            average weekly XI difference over the horizon.
         """
+        future = range(gameweek + 1, gameweek + horizon + 1)
+
+        def future_total(ids):
+            totals = [self.best_xi(gw, ids) for gw in future]
+            totals = [t[2] for t in totals if t]
+            return sum(totals) / len(totals) if totals else 0.0
+
         base_xi, _, base_total = self.best_xi(gameweek)
-        base_fut = sum(self.proj.horizon(self.elements[p["id"]],
-                                         gameweek + 1, gameweek + horizon)
-                       for p in base_xi)
+        base_fut = future_total(self.squad_ids)
         owned = set(self.squad_ids)
         results = []
 
@@ -234,9 +265,7 @@ class Squad:
                 if not self._legal_clubs(new_ids):
                     continue
                 xi, bench, total = self.best_xi(gameweek, new_ids)
-                fut = sum(self.proj.horizon(self.elements[p["id"]],
-                                            gameweek + 1, gameweek + horizon)
-                          for p in xi)
+                fut = future_total(new_ids)
                 cost = max(0, n_moves - free) * hit
                 gain = (total - base_total) + 0.6 * (fut - base_fut) - cost
                 results.append({

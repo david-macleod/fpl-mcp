@@ -988,3 +988,37 @@ Still unexercised: set_lineup(chip="bench_boost"), make_transfers(chip="free_hit
 VERSION HISTORY (fpl_optimise.py)
 v1.2 - Squad.chip_outlook(): per-gameweek XI / bench / captain table for
        timing Bench Boost, Triple Captain and Free Hit against each other.
+
+TRANSFER HORIZON AND KNOWN ABSENCES (v1.3)
+------------------------------------------
+Two changes to how best_transfers() values the weeks after this one.
+
+1. The future is re-picked, not projected forward. For each of the next
+   `horizon` gameweeks the best XI is rebuilt from the old squad and from
+   the new one; `fut_gain` is the AVERAGE WEEKLY difference, weighted 0.6 in
+   the net. Before v1.3 the search took THIS week's eleven and summed its
+   players' future projections, which broke whenever the player being sold
+   was not going to play: he was not in this week's XI, so selling him
+   changed nothing in the future term, while selling a fit starter did. It
+   ranked selling fit players above selling Saka (GW8), Joao Pedro (GW9) and
+   a suspended Tarkowski (GW12). The first two were corrected by hand in the
+   report; the third prompted the fix.
+
+2. Squad(..., sidelined={element_id: first_gameweek_back}) for absences
+   with a known end. The player rates zero before that gameweek and as fully
+   available from it. Without it the API's flag is applied to every future
+   week alike: a three-match ban reads as a season-long one.
+
+   GW12 2026/27: sidelined={229: 15} (Tarkowski, three-match ban). The
+   search went from a top pick of Janelt -> Okafor, worth 0.3 to the eleven,
+   to Neto -> Wirtz at +2.2 now and +2.2 a week, with the best Tarkowski
+   sale correctly second and no -4 pair close.
+
+Reading a hit: a pair's net already subtracts the 4 points. Remember also
+that next week brings another free transfer, so the second move of a pair
+only buys its gain one week early. With deadlines four days apart that is
+rarely worth four points.
+
+VERSION HISTORY (fpl_optimise.py)
+v1.3 - best_transfers() scores the horizon by re-picking the XI each week;
+       Squad(sidelined=...) ends known absences when they really end.
