@@ -136,7 +136,11 @@ not qualify. David rejected a cumulative points race chart as boring (GW6);
 the replacement, an all-play-all luck-adjusted table, is the standard to hit. Look
 for the thing that is actually interesting that week: squad overlap between
 managers, points left on benches, captaincy luck, effective ownership, who is
-beating their expected score, streaks and records. Build plots as a self-contained
+beating their expected score, streaks and records. Head to head RECORD analysis
+(who owns whom, grudge matrices) is only valid when every pair has met the same
+number of times, i.e. after a full round robin completes (every 7 gameweeks:
+GW7, GW14, GW21, GW28, GW35). David's instruction 2026-11-29 after GW12's
+matrix mixed one-meeting and two-meeting pairs. Build plots as a self-contained
 HTML file (1080px wide, so it screenshots cleanly for WhatsApp) and hand David the
 path to that file rather than a PNG. Use the dataviz skill for any chart.
 matplotlib is not installed here; if a PNG is ever needed, screenshot the HTML with
