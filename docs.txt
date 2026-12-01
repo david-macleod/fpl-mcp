@@ -1022,3 +1022,38 @@ rarely worth four points.
 VERSION HISTORY (fpl_optimise.py)
 v1.3 - best_transfers() scores the horizon by re-picking the XI each week;
        Squad(sidelined=...) ends known absences when they really end.
+
+fpl_weekly.py
+=============
+
+The weekly decision sheet. One command prints everything needed to pick the
+team; before this existed each deadline began by hand-editing last week's
+throwaway script.
+
+    .venv/bin/python fpl_weekly.py GW [id:gw_back,...]
+    .venv/bin/python fpl_weekly.py 13 229:15,330:14     # two players banned
+
+  - refreshes tmp/cache/bootstrap.json and fixtures.json from the live API
+    (and builds history_past.json once if it is missing)
+  - reads squad, selling prices, bank and free transfers from the
+    authenticated my-team endpoint via fpl_actions.get_session()
+  - the optional second argument is passed to Squad(sidelined=...): players
+    with a KNOWN return gameweek. Read the API `news` field ("Suspended
+    until 5 Dec") against the fixture list to get the gameweek
+  - prints: rated squad with last week's points/minutes and flags; best XI
+    and bench; best single transfers and -4 pairs; captain options;
+    chip_outlook to GW19; Free Hit scouting for this week and next
+
+It changes nothing on the FPL site. Transfers and lineups still go through
+fpl_actions with a dry run first. It also contains NO team news: every line
+of its output assumes the API's availability flags, which lag the press.
+
+Reading it:
+  - `xi` and `fut/wk` on a transfer line are this week's and the average
+    future week's gain to the best XI; `net` already subtracts any hit
+  - bench cover is not priced. When bans or injuries leave the squad with
+    exactly three fit defenders (GW13 2026/27), the search will still prefer
+    upgrading a midfielder; work out by hand what an uncoverable absence
+    costs before following it
+  - run it again after executing: `free 0` and the saved XI total confirm
+    the squad the site now holds is the one the plan assumed
