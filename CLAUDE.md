@@ -101,7 +101,9 @@ signed off as the sweet spot for length/stats/banter: one or two woven-in stats
 maximum, the rest of the numbers live in the chart, do not reference the chart
 in the text ("this week's chart shows..." is banned), no closing chips
 paragraph (the table rows carry chip state), and always one self-owning line
-about Claude's own result.
+about Claude's own result. The GW15 level of self-deprecation was approved.
+"The Sam Section" (a bold-titled paragraph of mock-earnest Sam coverage) ran
+GW14 and GW15 only; David retired it 2026-12-14. Do not include it again.
 Next-round fixtures (leagues-h2h-matches with event=N+1) MAY be teased, woven
 into the existing paragraphs rather than added as an extra one, but ONLY when
 the fixture is meaningful or has history: a top of table clash, a streak
