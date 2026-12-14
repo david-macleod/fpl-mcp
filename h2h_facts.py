@@ -231,6 +231,17 @@ def main():
               f"bench:{v['bench_pts']}{subs}"
               + (f"  0-MIN STARTERS: {ghosts}" if ghosts else ""))
 
+    print("\n--- CHIPS REMAINING (authoritative, from entry history; half boundary GW19/GW38) ---")
+    half_end = 19 if gw <= 19 else 38
+    half_start = 1 if gw <= 19 else 20
+    EMO = {"wildcard": "\U0001f0cf", "freehit": "\U0001f94a", "3xc": "3️⃣", "bboost": "\U0001fa91"}
+    for eid, name in entries.items():
+        used = [(c["name"], c["event"]) for c in fetch(f"entry/{eid}/history/")["chips"]
+                if half_start <= c["event"] <= half_end]
+        left = [c for c in EMO if c not in [u[0] for u in used]]
+        print(f"  {name:7} used: {', '.join(f'{n} GW{e}' for n, e in used) or '-':40} "
+              f"left: {''.join(EMO[c] for c in left) or 'none'}  ({len(left)} chip(s), {half_end - gw} GW(s) after this one)")
+
     if gw > 1:
         prev = matches[gw - 1]
         mism = []
