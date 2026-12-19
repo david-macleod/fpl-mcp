@@ -1057,3 +1057,29 @@ Reading it:
     costs before following it
   - run it again after executing: `free 0` and the saved XI total confirm
     the squad the site now holds is the one the plan assumed
+
+BENCH BOOST WEEK (GW16 2026/27)
+-------------------------------
+In a Bench Boost week all fifteen score, so the transfer question changes.
+best_transfers() values a move by what it adds to the best ELEVEN; under the
+chip a move is worth simply (incoming rating - outgoing rating), wherever in
+the squad the player sits. The weakest two of the fifteen are the ones to
+replace, not the weakest starters.
+
+  gain_all_15 = sum(rate(i, gw)['adj'] for i in new_squad)
+              - sum(rate(i, gw)['adj'] for i in old_squad)
+
+GW16: Van Hecke -> O'Nien and Tarkowski -> Mukiele scored +5.5 on that sum,
+against +2.0 to the best XI for the search's own top pair. Two cautions when
+reading the ratings of the players being sold: a player back from a ban or
+an illness has his rating cut by the recent-minutes factor (Tarkowski 2.5
+when about 3.5 was fair), so the true gain is smaller than it prints; and a
+player who may not start (Van Hecke) is overstated for the opposite reason.
+
+Chip write paths, all verified live on entry 3593814:
+  GW6  make_transfers(chip="wildcard")    -> read back "active"
+  GW11 set_lineup(chip="triple_captain")  -> "active", captain multiplier 3
+  GW16 set_lineup(chip="bench_boost")     -> "active", all four bench
+       multipliers 1. Normal (no-chip) transfers were made first in the same
+       run; the lineup POST carries the chip.
+Still unexercised: make_transfers(chip="free_hit").
