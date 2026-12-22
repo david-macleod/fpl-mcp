@@ -119,6 +119,11 @@ the day after the gameweek's last fixture (the "lockdown"; bonus updates live
 during games but can shift until then, and the H2H league endpoints can show
 stale partial scores in that window). Draft earlier if asked, but re-run
 h2h_facts.py after 9am lockdown and confirm before the update is posted.
+THIS IS NOT OPTIONAL: the GW15 update was published saying "lost by three /
+no sub arrived" when James's two lockdown autosubs made it 56-49, a seven
+point loss (resolve_autosubs also had a two-same-position-ghosts deadlock,
+fixed and validated against all locked GWs on 2026-12-22). In any Monday-night
+draft, explicitly tell David which margins could still move at lockdown.
 
 BEFORE writing the update, run `python3 h2h_facts.py <gw>` and take every stat
 from that fact sheet. Never reuse a fact remembered from a previous gameweek

@@ -52,16 +52,20 @@ def resolve_autosubs(picks, mins):
     bench = sorted((p for p in picks if p["multiplier"] == 0),
                    key=lambda p: p["position"])
     subbed = []
+    # Formation is validated on the PAPER composition of the 11 slots after the
+    # swap, not on who played: a same-position swap is always legal even when
+    # other ghosts remain unsubbed (two 0-min DEFs deadlocked the old check and
+    # James GW15's Konsa/Van Hecke rescues were silently missed).
     for out in [p for p in xi if mins[p["element"]] == 0]:
         for cand in bench:
             if mins[cand["element"]] == 0 or cand in subbed:
                 continue
             if (cand["et"] == "GK") != (out["et"] == "GK"):
                 continue
-            counts = Counter(p["et"] for p in xi if p is not out and mins[p["element"]] > 0)
-            counts.update(c["et"] for c in subbed)
+            counts = Counter(p["et"] for p in xi if p is not out)
             counts[cand["et"]] += 1
             if all(counts[t] >= n for t, n in MIN_FORMATION.items()):
+                xi = [cand if p is out else p for p in xi]
                 subbed.append(cand)
                 break
     return xi, subbed
