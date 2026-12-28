@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GW17 analysis: The trading floor</title>
+<style>
+  :root {
+    --blue: #2a78d6;
+    --red: #e34948;
+    --light-blue: #b7d3f6;
+    --light-red: #f6c9c8;
+    --ink: #0b0b0b;
+    --secondary: #52514e;
+    --bg: #fcfcfb;
+    --grid: #e7e6e2;
+    --neutral: #f1f0ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 48px 56px 40px;
+  }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { font-size: 16px; color: var(--secondary); margin-top: 8px; line-height: 1.45; max-width: 860px; }
+  .chart { margin-top: 36px; }
+  .row { display: flex; align-items: center; margin-bottom: 14px; }
+  .name { width: 92px; font-size: 16px; font-weight: 600; text-align: right; padding-right: 14px; flex-shrink: 0; }
+  .track { flex: 1; position: relative; height: 34px; }
+  .bar { position: absolute; top: 3px; height: 28px; border-radius: 0 4px 4px 0; }
+  .kept { background: var(--blue); }
+  .hits { background: var(--red); border-radius: 0 4px 4px 0; }
+  .kept.has-hits { border-radius: 0; }
+  .val { position: absolute; top: 8px; font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .meta { width: 150px; flex-shrink: 0; font-size: 13px; color: var(--secondary); text-align: left; padding-left: 6px; line-height: 1.35; }
+  .meta b { color: var(--ink); font-weight: 700; }
+  .tiago-note { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 6px; }
+  .legend { display: flex; gap: 22px; margin-top: 26px; font-size: 13.5px; color: var(--secondary); align-items: center; }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .axis { display: flex; margin-left: 92px; margin-right: 150px; justify-content: space-between; font-size: 12px; color: var(--secondary); margin-top: 4px; border-top: 1px solid var(--grid); padding-top: 6px; }
+  .foot { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--grid); font-size: 13.5px; color: var(--secondary); line-height: 1.55; max-width: 940px; }
+  .foot b { color: var(--ink); }
+</style>
+</head>
+<body>
+  <h1>GW17 analysis: The trading floor</h1>
+  <div class="sub">What every transfer this season has actually earned: points scored by the player bought minus the player sold, from the week of the trade to now. Every manager is in profit. The red tips are the points handed straight back in hits.</div>
+
+  <div class="chart" id="chart"></div>
+  <div class="axis"><span>0</span><span>40</span><span>80</span><span>120</span><span>160</span><span>200</span><span>240</span><span>280 pts</span></div>
+
+  <div class="legend">
+    <span><span class="sw" style="background:var(--blue)"></span>Net transfer profit kept</span>
+    <span><span class="sw" style="background:var(--red)"></span>Given back in hits</span>
+  </div>
+
+  <div class="foot">
+    <b>Matt owns both ends of the market:</b> the season's best single trade (Maguire to De Cuyper in GW4, <b>+71</b>) and its worst (selling Groß for M.Sangaré in GW2, <b>&minus;67</b>). Groß has since become Emad's captain. <b>Tiago</b> is the busiest desk in the league, 27 moves, and has paid 32 points in hits for the league's lowest return per trade: <b>2.7 points a move</b> against David's 14.1. Free Hit weeks excluded; wildcard moves included (they're permanent).
+  </div>
+
+<script>
+  const MAX = 280;
+  const data = [
+    { name: "Claude", gross: 252, hits: 0,  moves: 25, perMove: "10.1" },
+    { name: "David",  gross: 226, hits: 0,  moves: 16, perMove: "14.1" },
+    { name: "Sam",    gross: 158, hits: 0,  moves: 13, perMove: "12.2" },
+    { name: "James",  gross: 144, hits: 0,  moves: 12, perMove: "12.0" },
+    { name: "Emad",   gross: 140, hits: 4,  moves: 15, perMove: "9.1"  },
+    { name: "Adam",   gross: 120, hits: 12, moves: 15, perMove: "7.2"  },
+    { name: "Matt",   gross: 76,  hits: 0,  moves: 21, perMove: "3.6"  },
+    { name: "Tiago",  gross: 104, hits: 32, moves: 27, perMove: "2.7"  },
+  ];
+  const chart = document.getElementById("chart");
+  for (const d of data) {
+    const net = d.gross - d.hits;
+    const row = document.createElement("div");
+    row.className = "row";
+    const netPct = (net / MAX) * 100;
+    const hitsPct = (d.hits / MAX) * 100;
+    // 2px surface gap between the kept bar and the hits tip
+    const hitsSeg = d.hits
+      ? `<div class="bar hits" style="left:calc(${netPct}% + 2px); width:calc(${hitsPct}% - 2px);"></div>`
+      : "";
+    const valLeft = d.hits ? netPct + hitsPct : netPct;
+    row.innerHTML = `
+      <div class="name">${d.name}</div>
+      <div class="track">
+        <div class="bar kept ${d.hits ? "has-hits" : ""}" style="left:0; width:${netPct}%;"></div>
+        ${hitsSeg}
+        <div class="val" style="left:calc(${valLeft}% + 10px);">+${net}</div>
+      </div>
+      <div class="meta${d.name === "Tiago" ? " tiago-note" : ""}"><b>${d.moves} moves</b>${d.hits ? `, &minus;${d.hits} in hits` : ", no hits"}<br>${d.perMove} pts a move</div>`;
+    chart.appendChild(row);
+  }
+</script>
+</body>
+</html>
