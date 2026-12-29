@@ -1082,4 +1082,49 @@ Chip write paths, all verified live on entry 3593814:
   GW16 set_lineup(chip="bench_boost")     -> "active", all four bench
        multipliers 1. Normal (no-chip) transfers were made first in the same
        run; the lineup POST carries the chip.
-Still unexercised: make_transfers(chip="free_hit").
+  GW18 make_transfers(chip="free_hit")    -> "active" for GW18, six swaps,
+       transfers.made stayed 0 and no cost. Lineup set afterwards with a
+       plain set_lineup() (no chip).
+All four chip paths are now verified.
+
+FREE HIT WEEK (GW18 2026/27) - fpl_freehit.py
+---------------------------------------------
+    .venv/bin/python fpl_weekly.py GW                 # refresh tmp/cache
+    .venv/bin/python fpl_freehit.py GW --alts         # solve + alternates
+    .venv/bin/python fpl_freehit.py GW --exclude 53,539 --alts
+    .venv/bin/python fpl_freehit.py GW --squad <15 comma-separated ids>
+
+  load()                                   -> (Squad, sell, bank)
+  solve(squad, gw, budget, exclude=(), bench_weight=0.10, min_recent=150)
+      -> (wildcard_squad DataFrame, pool). One-gameweek objective
+      (pool fut_weight 0). Candidates need 150 of the last 180 minutes
+      unless already owned.
+  evaluate(squad, gw, ids, sell, budget)   -> cost, problems, xi, bench, total
+      for a hand-edited fifteen. Owned players at selling price, the rest at
+      now_cost. `problems` is empty when the squad is legal.
+  moves(current, new, elements)            -> position-matched (out, in)
+      pairs, ready for FPLTeam.plan_transfers().
+
+Method that worked:
+  1. Solve, then solve again with --exclude for anything questionable
+     (GW18: Sunderland defenders facing my own Bruno Fernandes; Haaland, to
+     price leaving him out: +1.8 against +4.3, so he stayed).
+  2. Web-search every club in the solved fifteen. A player nobody can
+     confirm (Manzambi, no predicted Villa XI found) is excluded even if the
+     solver likes him.
+  3. The budget usually binds. Fix the eleven first, then fill the bench
+     with the cheapest players who have 180 recent minutes; check the
+     result with --squad.
+  4. Execute: plan_transfers(moves) -> make_transfers(tr, chip="free_hit")
+     dry run, then confirm, read back chips (freehit "active") and
+     transfers (made 0, no cost), THEN set_lineup(). tmp/gw18_execute.py is
+     the pattern: it asserts positions match, prices are current, nobody
+     is flagged, the club limit holds and the spend fits the bank.
+  5. After the chip is live, get_my_team() returns the Free Hit squad. The
+     original squad comes back for the next gameweek, and the unused free
+     transfer should carry over; read transfers.limit, do not assume it.
+
+Sizing: the GW18 chip projected +4.1 on the eleven. The first-half Free Hit
+scouted between +2.7 and +5.9 every week it was checked (GW12 to GW18), so
+in a season without first-half blanks it is a three-to-six point chip and
+the main thing is not to let it expire.
