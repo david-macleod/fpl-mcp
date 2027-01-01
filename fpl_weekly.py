@@ -94,12 +94,14 @@ print("=== PAIRS ===")
 for r in [r for r in res if r['n']==2][:8]: print(line(r))
 print("\n=== CAPTAIN OPTIONS ===")
 for p in sorted(xi,key=lambda x:-x['adj'])[:6]: print(f"  {p['name']:<14} adj {p['adj']:.2f} model {p['model']:.2f} blend {p['blend']:.2f} vs {p['opp']} d{p['diff']}")
-print(f"\n=== CHIP OUTLOOK GW{GW}-19 ===")
-rows=sq.chip_outlook(GW,19)
+# First-half chips expire after GW19; from GW20 look six weeks ahead instead.
+LAST = 19 if GW <= 19 else min(GW + 5, 38)
+print(f"\n=== CHIP OUTLOOK GW{GW}-{LAST} ===")
+rows=sq.chip_outlook(GW,LAST)
 for r in rows: print(f"  {r['gw']:<3} xi {r['xi']:>6.2f} bench {r['bench']:>6.2f}  top {r['tc']:>5.2f}/{r['tc_model']:>5.2f} {r['tc_name']:<20} {', '.join(r['bench_names'])}")
 print("\n=== FREE HIT SCOUTING ===")
 budget=sum(SELL.values())+BANK
-for gw in (GW, GW+1):
+for gw in (GW, min(GW+1, 38)):
     res2=wildcard_squad(sq.pool(gw, fut_weight=0.0), budget, bench_weight=0.02)
-    fh=res2[res2.xi].adj.sum(); mine=[r for r in rows if r['gw']==gw][0]['xi']
+    fh=res2[res2.xi].adj.sum(); mine=sq.best_xi(gw)[2]
     print(f"  GW{gw}: free-hit XI {fh:.2f} vs mine {mine:.2f} -> gain {fh-mine:+.2f} | " + ", ".join(res2[res2.xi].sort_values('adj',ascending=False).name.head(7)))
